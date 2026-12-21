@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: tiktok-mp3
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: MAX_DURATION_SECONDS
+        value: "900"
+      - key: INFO_RATE_LIMIT
+        value: "12"
+      - key: CONVERT_RATE_LIMIT
+        value: "6"

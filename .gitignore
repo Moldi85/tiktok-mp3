@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# App runtime files
+downloads/
+*.mp3
+*.webm
+*.m4a
+
+# Environment & IDE
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
