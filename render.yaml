@@ -12,3 +12,5 @@ services:
         value: "12"
       - key: CONVERT_RATE_LIMIT
         value: "6"
+      - key: SITE_URL
+        value: "https://tiktok-mp3.onrender.com"

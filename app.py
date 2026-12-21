@@ -7,6 +7,7 @@ import time
 import uuid
 from collections import defaultdict, deque
 from urllib.parse import quote, urlparse
+from xml.sax.saxutils import escape as xml_escape
 
 import yt_dlp
 from flask import (
@@ -125,7 +126,7 @@ def extract_and_validate_tiktok_url(raw_input: str | None) -> tuple[str | None, 
 
     hostname = (parsed.hostname or "").lower().rstrip(".")
     if hostname != "tiktok.com" and not hostname.endswith(".tiktok.com"):
-        return None, "هذا الموقع يدعم روابط TikTok فقط (tiktok.com أو vt.tiktok.com أو vm.tiktok.com)."
+        return None, "هذا الموقع يدعم روابط TikTok فقط: tiktok.com أو vt.tiktok.com أو vm.tiktok.com"
 
     if not parsed.path or parsed.path == "/":
         return None, "يرجى لصق رابط فيديو محدد وليس الصفحة الرئيسية لـ TikTok."
@@ -222,6 +223,26 @@ def add_security_headers(response: Response) -> Response:
     return response
 
 
+def get_public_base_url() -> str:
+    configured = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    if configured:
+        return configured
+    forwarded_proto = request.headers.get("X-Forwarded-Proto", "").split(",")[0].strip()
+    scheme = forwarded_proto if forwarded_proto in ("http", "https") else request.scheme
+    host = request.host.strip()
+    return f"{scheme}://{host}"
+
+
+@app.context_processor
+def inject_seo_context() -> dict:
+    base_url = get_public_base_url()
+    verification = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+    return {
+        "canonical_url": f"{base_url}/",
+        "google_site_verification": verification,
+    }
+
+
 @app.route("/")
 def home():
     return render_template(
@@ -242,7 +263,25 @@ def health():
 
 @app.route("/robots.txt")
 def robots():
-    return Response("User-agent: *\nAllow: /\n", mimetype="text/plain")
+    sitemap_url = f"{get_public_base_url()}/sitemap.xml"
+    body = f"User-agent: *\nAllow: /\nSitemap: {sitemap_url}\n"
+    return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    loc = xml_escape(f"{get_public_base_url()}/")
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        f"    <loc>{loc}</loc>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    return Response(xml, mimetype="application/xml")
 
 
 @app.route("/favicon.ico")
