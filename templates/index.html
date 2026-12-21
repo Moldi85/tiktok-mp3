@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحويل TikTok إلى MP3 | استخراج الصوت بجودة عالية</title>
+  <meta name="description" content="أداة سريعة ومجانية لتحويل مقاطع TikTok العامة إلى ملفات صوتية MP3 بجودة 128 أو 192 أو 320 kbps مباشرة دون تسجيل.">
+  <meta property="og:title" content="تحويل TikTok إلى MP3">
+  <meta property="og:description" content="استخرج الصوت من روابط TikTok العامة بصيغة MP3 بسرعة وسهولة.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F6F5F1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D42A4A'/%3E%3Cpath d='M11 19v-6m5 10V9m5 12v-8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home') }}" id="brand-link" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 14v-4M10 19V5M15 16V8M20 13v-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">TikTok MP3</span>
+      </a>
+
+      <nav class="header-actions" aria-label="إجراءات سريعة">
+        <a href="#how-it-works" class="nav-link">طريقة الاستخدام</a>
+        <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="تبديل المظهر الفاتح والداكن" title="تبديل المظهر">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero container">
+      <h1>حوّل فيديو TikTok إلى MP3</h1>
+      <p class="hero-subtitle">الصق رابط أي فيديو عام لاستخراج الصوت وتحميله بجودة MP3 عالية، مباشرة دون تسجيل أو برامج إضافية.</p>
+
+      {% if not ffmpeg_ready %}
+      <div class="alert alert-warning" role="status" id="ffmpeg-warning">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+        </svg>
+        <span>تنبيه للخادم: أداة <strong>FFmpeg</strong> غير مثبتة في هذه البيئة. عند النشر عبر ملف <code>Dockerfile</code> المرفق ستعمل ميزة التحويل تلقائياً.</span>
+      </div>
+      {% endif %}
+
+      <div class="converter-panel">
+        <form id="convert-form" action="{{ url_for('convert') }}" method="post" novalidate>
+          <label for="url-input" class="sr-only">رابط فيديو TikTok</label>
+          <div class="input-group">
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="url-input"
+                name="url"
+                placeholder="https://www.tiktok.com/@user/video/..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                inputmode="url"
+                required
+              >
+              <div class="input-tools">
+                <button type="button" id="clear-btn" class="tool-btn hidden" aria-label="مسح الرابط" title="مسح">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+                <button type="button" id="paste-btn" class="paste-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="8" height="4" x="8" y="2" rx="1"/>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                  </svg>
+                  <span>لصق</span>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="fetch-btn" class="primary-btn">
+              <span class="btn-label">جلب المقطع</span>
+              <span class="btn-spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="options-row">
+            <fieldset class="quality-group">
+              <legend class="option-label">جودة الصوت</legend>
+              <div class="segmented" role="radiogroup" aria-label="اختيار جودة MP3">
+                <label class="seg-option">
+                  <input type="radio" name="quality" value="128">
+                  <span>128 kbps</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="quality" value="192" checked>
+                  <span>192 kbps</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="quality" value="320">
+                  <span>320 kbps</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="button" id="direct-convert-btn" class="text-action-btn">
+              تحويل وتحميل مباشر
+            </button>
+          </div>
+        </form>
+
+        <div id="status-area" class="status-area hidden" role="status" aria-live="polite">
+          <div class="wave-loader" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span id="status-text">جارٍ قراءة بيانات الفيديو...</span>
+        </div>
+
+        <div id="error-box" class="alert alert-error {% if not error %}hidden{% endif %}" role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+          <span id="error-text">{{ error or '' }}</span>
+        </div>
+
+        <div id="success-box" class="alert alert-success hidden" role="status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+          <span id="success-text">تم تحويل المقطع وبدأ التحميل بنجاح.</span>
+        </div>
+
+        <div id="preview-box" class="preview-box hidden" aria-live="polite">
+          <div class="preview-thumb-wrap">
+            <img id="preview-thumb" src="" alt="صورة مصغرة للفيديو" loading="lazy">
+            <span id="preview-duration" class="duration-tag">0:00</span>
+          </div>
+          <div class="preview-body">
+            <h2 id="preview-title" class="preview-title"></h2>
+            <p id="preview-meta" class="preview-meta"></p>
+            <div class="preview-actions">
+              <button type="button" id="download-mp3-btn" class="primary-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                <span class="btn-label">تحميل MP3</span>
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+              </button>
+              <button type="button" id="reset-btn" class="secondary-btn">رابط آخر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="panel-footnote">يدعم روابط <code>tiktok.com</code> و <code>vt.tiktok.com</code> و <code>vm.tiktok.com</code>، أو نص المشاركة الكامل من التطبيق.</p>
+    </section>
+
+    <section id="history-section" class="container section-block hidden">
+      <div class="section-head">
+        <h2>آخر التحويلات</h2>
+        <button type="button" id="clear-history-btn" class="text-action-btn">مسح السجل</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <section id="how-it-works" class="container section-block">
+      <h2 class="section-title">طريقة الاستخدام</h2>
+      <div class="steps-grid">
+        <article class="step-item">
+          <span class="step-num">01</span>
+          <h3>انسخ الرابط</h3>
+          <p>افتح الفيديو على TikTok واضغط على «مشاركة» ثم «نسخ الرابط».</p>
+        </article>
+        <article class="step-item">
+          <span class="step-num">02</span>
+          <h3>اختر الجودة</h3>
+          <p>الصق الرابط في المربع أعلاه وحدد جودة الصوت المناسبة لك: <span dir="ltr">128 kbps</span> أو <span dir="ltr">192 kbps</span> أو <span dir="ltr">320 kbps</span>.</p>
+        </article>
+        <article class="step-item">
+          <span class="step-num">03</span>
+          <h3>حمّل ملف MP3</h3>
+          <p>تأكد من بيانات المقطع ثم اضغط «تحميل MP3» لحفظ الملف الصوتي مباشرة على جهازك.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="container section-block">
+      <h2 class="section-title">الأسئلة الشائعة</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>هل الخدمة مجانية وتعمل على الهاتف؟</summary>
+          <p>نعم، الموقع مجاني بالكامل ومتجاوب مع شاشات الهواتف والأجهزة اللوحية والحواسيب دون الحاجة لتثبيت تطبيق.</p>
+        </details>
+        <details class="faq-item">
+          <summary>لماذا لا يعمل رابط فيديو خاص؟</summary>
+          <p>الأداة تستخرج الصوت من المقاطع العامة فقط. إذا كان الفيديو خاصاً أو محذوفاً أو مقيداً جغرافياً فلن يتمكن الخادم من الوصول إليه.</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل تُحفظ ملفاتي على الخادم؟</summary>
+          <p>لا، يتم إنشاء الملف الصوتي بشكل مؤقت فقط لإتمام التحميل ثم يُحذف تلقائياً من الخادم فور إرساله إليك.</p>
+        </details>
+        <details class="faq-item">
+          <summary>ما الفرق بين جودات 128 و 192 و 320 kbps؟</summary>
+          <p>جودة 128 kbps مناسبة للحجم الصغير والمشاركة السريعة، و192 kbps هي الخيار المتوازن، بينما تمنحك 320 kbps أعلى وضوح صوتي ممكن.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>أداة مخصصة للاستخدام الشخصي فقط. يرجى احترام حقوق الملكية الفكرية لصناع المحتوى.</p>
+      <p class="footer-meta">TikTok MP3 Converter</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
