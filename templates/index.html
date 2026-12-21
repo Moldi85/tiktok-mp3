@@ -5,15 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>تحويل TikTok إلى MP3 | استخراج الصوت بجودة عالية</title>
   <meta name="description" content="أداة سريعة ومجانية لتحويل مقاطع TikTok العامة إلى ملفات صوتية MP3 بجودة 128 أو 192 أو 320 kbps مباشرة دون تسجيل.">
-  <meta property="og:title" content="تحويل TikTok إلى MP3">
-  <meta property="og:description" content="استخرج الصوت من روابط TikTok العامة بصيغة MP3 بسرعة وسهولة.">
+  <meta name="keywords" content="تحويل تيك توك إلى MP3, تحميل صوت تيك توك, استخراج صوت تيك توك, محول TikTok MP3, تنزيل صوت من تيك توك">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if google_site_verification %}
+  <meta name="google-site-verification" content="{{ google_site_verification }}">
+  {% endif %}
+  <meta property="og:title" content="تحويل TikTok إلى MP3 | استخراج الصوت بجودة عالية">
+  <meta property="og:description" content="استخرج الصوت من روابط TikTok العامة بصيغة MP3 بجودة 128 أو 192 أو 320 kbps بسرعة وسهولة دون تسجيل.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="TikTok MP3">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="تحويل TikTok إلى MP3">
+  <meta name="twitter:description" content="أداة سريعة ومجانية لاستخراج الصوت من روابط TikTok العامة بصيغة MP3.">
   <meta name="theme-color" content="#F6F5F1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D42A4A'/%3E%3Cpath d='M11 19v-6m5 10V9m5 12v-8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "TikTok MP3",
+          "url": {{ canonical_url | tojson }},
+          "description": "أداة سريعة ومجانية لتحويل مقاطع TikTok العامة إلى ملفات صوتية MP3 بجودة 128 أو 192 أو 320 kbps مباشرة دون تسجيل.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All",
+          "inLanguage": "ar",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "هل الخدمة مجانية وتعمل على الهاتف؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "نعم، الموقع مجاني بالكامل ومتجاوب مع شاشات الهواتف والأجهزة اللوحية والحواسيب دون الحاجة لتثبيت تطبيق."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "لماذا لا يعمل رابط فيديو خاص؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "الأداة تستخرج الصوت من المقاطع العامة فقط. إذا كان الفيديو خاصاً أو محذوفاً أو مقيداً جغرافياً فلن يتمكن الخادم من الوصول إليه."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "هل تُحفظ ملفاتي على الخادم؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "لا، يتم إنشاء الملف الصوتي بشكل مؤقت فقط لإتمام التحميل ثم يُحذف تلقائياً من الخادم فور إرساله إليك."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ما الفرق بين جودات 128 و 192 و 320 kbps؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "جودة 128 kbps مناسبة للحجم الصغير والمشاركة السريعة، و192 kbps هي الخيار المتوازن، بينما تمنحك 320 kbps أعلى وضوح صوتي ممكن."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {

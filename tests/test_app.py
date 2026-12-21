@@ -30,9 +30,35 @@ class TestTikTokMp3App(unittest.TestCase):
         self.assertIsInstance(data["ffmpeg"], bool)
 
     def test_robots_txt(self):
-        res = self.client.get("/robots.txt")
+        with patch.dict(os.environ, {"SITE_URL": "https://tiktok-mp3.onrender.com"}):
+            res = self.client.get("/robots.txt")
         self.assertEqual(res.status_code, 200)
-        self.assertIn("User-agent: *", res.get_data(as_text=True))
+        body = res.get_data(as_text=True)
+        self.assertIn("User-agent: *", body)
+        self.assertIn("Sitemap: https://tiktok-mp3.onrender.com/sitemap.xml", body)
+
+    def test_sitemap_and_seo_tags(self):
+        with patch.dict(
+            os.environ,
+            {
+                "SITE_URL": "https://tiktok-mp3.onrender.com/",
+                "GOOGLE_SITE_VERIFICATION": "abc123verify",
+            },
+        ):
+            sm = self.client.get("/sitemap.xml")
+            home = self.client.get("/")
+
+        self.assertEqual(sm.status_code, 200)
+        self.assertEqual(sm.mimetype, "application/xml")
+        xml_body = sm.get_data(as_text=True)
+        self.assertIn("<urlset", xml_body)
+        self.assertIn("<loc>https://tiktok-mp3.onrender.com/</loc>", xml_body)
+
+        html_body = home.get_data(as_text=True)
+        self.assertIn('<link rel="canonical" href="https://tiktok-mp3.onrender.com/">', html_body)
+        self.assertIn('name="google-site-verification" content="abc123verify"', html_body)
+        self.assertIn('"@type": "WebApplication"', html_body)
+        self.assertIn('"@type": "FAQPage"', html_body)
 
     def test_url_validation(self):
         valid_cases = [
