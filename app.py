@@ -233,12 +233,19 @@ def get_public_base_url() -> str:
     return f"{scheme}://{host}"
 
 
+DEFAULT_GOOGLE_SITE_VERIFICATION = "Lvx7pjtlQaj4MtN--p95rPISRb3qsUdk5c11HaMfVE8"
+
+
 @app.context_processor
 def inject_seo_context() -> dict:
     base_url = get_public_base_url()
-    verification = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+    verification = (
+        os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+        or DEFAULT_GOOGLE_SITE_VERIFICATION
+    )
     return {
         "canonical_url": f"{base_url}/",
+        "og_image_url": f"{base_url}/static/og-image.jpg",
         "google_site_verification": verification,
     }
 

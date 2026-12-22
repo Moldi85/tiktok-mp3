@@ -15,11 +15,18 @@
   <meta property="og:description" content="استخرج الصوت من روابط TikTok العامة بصيغة MP3 بجودة 128 أو 192 أو 320 kbps بسرعة وسهولة دون تسجيل.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TikTok MP3 - تحويل مقاطع تيك توك إلى ملفات صوتية MP3">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:site_name" content="TikTok MP3">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="تحويل TikTok إلى MP3">
   <meta name="twitter:description" content="أداة سريعة ومجانية لاستخراج الصوت من روابط TikTok العامة بصيغة MP3.">
+  <meta name="twitter:image" content="{{ og_image_url }}">
+  <meta name="twitter:image:alt" content="TikTok MP3 - تحويل مقاطع تيك توك إلى ملفات صوتية MP3">
   <meta name="theme-color" content="#F6F5F1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D42A4A'/%3E%3Cpath d='M11 19v-6m5 10V9m5 12v-8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +41,7 @@
           "@type": "WebApplication",
           "name": "TikTok MP3",
           "url": {{ canonical_url | tojson }},
+          "image": {{ og_image_url | tojson }},
           "description": "أداة سريعة ومجانية لتحويل مقاطع TikTok العامة إلى ملفات صوتية MP3 بجودة 128 أو 192 أو 320 kbps مباشرة دون تسجيل.",
           "applicationCategory": "MultimediaApplication",
           "operatingSystem": "All",
@@ -53,6 +61,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "نعم، الموقع مجاني بالكامل ومتجاوب مع شاشات الهواتف والأجهزة اللوحية والحواسيب دون الحاجة لتثبيت تطبيق."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ما الروابط المدعومة عند التحويل؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "يدعم الموقع روابط tiktok.com الكاملة والروابط المختصرة مثل vt.tiktok.com و vm.tiktok.com، ويمكنك لصق نص المشاركة القادم من التطبيق مباشرة وسيتعرف الموقع على الرابط تلقائياً."
               }
             },
             {
@@ -78,6 +94,14 @@
                 "@type": "Answer",
                 "text": "جودة 128 kbps مناسبة للحجم الصغير والمشاركة السريعة، و192 kbps هي الخيار المتوازن، بينما تمنحك 320 kbps أعلى وضوح صوتي ممكن."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "هل توجد مدة أو حجم أقصى للمقطع؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "نعم، للحفاظ على سرعة التحويل يدعم الموقع المقاطع العامة التي لا تتجاوز مدتها 15 دقيقة وحجمها 50 ميجابايت."
+              }
             }
           ]
         }
@@ -96,7 +120,6 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="google-site-verification" content="Lvx7pjtlQaj4MtN--p95rPISRb3qsUdk5c11HaMfVE8" />
 </head>
 <body>
   <header class="site-header">
@@ -112,6 +135,7 @@
 
       <nav class="header-actions" aria-label="إجراءات سريعة">
         <a href="#how-it-works" class="nav-link">طريقة الاستخدام</a>
+        <a href="#features" class="nav-link">المزايا</a>
         <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="تبديل المظهر الفاتح والداكن" title="تبديل المظهر">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -278,12 +302,41 @@
       </div>
     </section>
 
+    <section id="features" class="container section-block">
+      <h2 class="section-title">لماذا تستخدم أداة TikTok MP3؟</h2>
+      <div class="features-grid">
+        <article class="feature-item">
+          <h3>جودة صوت قابلة للاختيار</h3>
+          <p>استخرج الصوت من مقاطع TikTok العامة بصيغة MP3 عبر ثلاث جودات: <span dir="ltr">128 kbps</span> للحجم الصغير، <span dir="ltr">192 kbps</span> للاستماع اليومي، و<span dir="ltr">320 kbps</span> لأعلى نقاء صوتي.</p>
+        </article>
+        <article class="feature-item">
+          <h3>دعم نص المشاركة والروابط المختصرة</h3>
+          <p>لا تحتاج إلى تنظيف الرابط يدوياً؛ الصق نص المشاركة كما هو من التطبيق وسيستخرج الموقع رابط <code>tiktok.com</code> أو <code>vt.tiktok.com</code> أو <code>vm.tiktok.com</code> تلقائياً.</p>
+        </article>
+        <article class="feature-item">
+          <h3>معاينة قبل التحميل</h3>
+          <p>يعرض لك الموقع عنوان المقطع واسم صاحب الفيديو والمدة والصورة المصغرة قبل بدء التحويل، لتتأكد من أنه الملف المطلوب.</p>
+        </article>
+        <article class="feature-item">
+          <h3>خصوصية وحذف تلقائي</h3>
+          <p>لا يتطلب الموقع إنشاء حساب أو تثبيت برامج، وتُحذف الملفات الصوتية المؤقتة من الخادم تلقائياً فور إرسالها إلى جهازك.</p>
+        </article>
+      </div>
+      <p class="guide-note">
+        <strong>نصيحة لاختيار الجودة:</strong> إذا كنت تريد حفظ المقاطع الصوتية أو المقاطع الحوارية بحجم خفيف فجودة <span dir="ltr">128 kbps</span> كافية، بينما تُعد <span dir="ltr">192 kbps</span> الخيار المتوازن بين الحجم والوضوح، وتناسب <span dir="ltr">320 kbps</span> الصوتيات والموسيقى التي تحتاج إلى أدق تفاصيلها.
+      </p>
+    </section>
+
     <section id="faq" class="container section-block">
       <h2 class="section-title">الأسئلة الشائعة</h2>
       <div class="faq-list">
         <details class="faq-item">
           <summary>هل الخدمة مجانية وتعمل على الهاتف؟</summary>
           <p>نعم، الموقع مجاني بالكامل ومتجاوب مع شاشات الهواتف والأجهزة اللوحية والحواسيب دون الحاجة لتثبيت تطبيق.</p>
+        </details>
+        <details class="faq-item">
+          <summary>ما الروابط المدعومة عند التحويل؟</summary>
+          <p>يدعم الموقع روابط tiktok.com الكاملة والروابط المختصرة مثل vt.tiktok.com و vm.tiktok.com، ويمكنك لصق نص المشاركة القادم من التطبيق مباشرة وسيتعرف الموقع على الرابط تلقائياً.</p>
         </details>
         <details class="faq-item">
           <summary>لماذا لا يعمل رابط فيديو خاص؟</summary>
@@ -296,6 +349,10 @@
         <details class="faq-item">
           <summary>ما الفرق بين جودات 128 و 192 و 320 kbps؟</summary>
           <p>جودة 128 kbps مناسبة للحجم الصغير والمشاركة السريعة، و192 kbps هي الخيار المتوازن، بينما تمنحك 320 kbps أعلى وضوح صوتي ممكن.</p>
+        </details>
+        <details class="faq-item">
+          <summary>هل توجد مدة أو حجم أقصى للمقطع؟</summary>
+          <p>نعم، للحفاظ على سرعة التحويل يدعم الموقع المقاطع العامة التي لا تتجاوز مدتها 15 دقيقة وحجمها 50 ميجابايت.</p>
         </details>
       </div>
     </section>

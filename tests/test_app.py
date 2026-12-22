@@ -56,9 +56,36 @@ class TestTikTokMp3App(unittest.TestCase):
 
         html_body = home.get_data(as_text=True)
         self.assertIn('<link rel="canonical" href="https://tiktok-mp3.onrender.com/">', html_body)
+        self.assertEqual(html_body.count('name="google-site-verification"'), 1)
         self.assertIn('name="google-site-verification" content="abc123verify"', html_body)
+        self.assertIn(
+            'property="og:image" content="https://tiktok-mp3.onrender.com/static/og-image.jpg"',
+            html_body,
+        )
+        self.assertIn('name="twitter:card" content="summary_large_image"', html_body)
+        self.assertIn(
+            'name="twitter:image" content="https://tiktok-mp3.onrender.com/static/og-image.jpg"',
+            html_body,
+        )
         self.assertIn('"@type": "WebApplication"', html_body)
         self.assertIn('"@type": "FAQPage"', html_body)
+
+        with patch.dict(os.environ, {"SITE_URL": "https://tiktok-mp3.onrender.com"}, clear=False):
+            os.environ.pop("GOOGLE_SITE_VERIFICATION", None)
+            default_home = self.client.get("/")
+        default_body = default_home.get_data(as_text=True)
+        self.assertEqual(default_body.count('name="google-site-verification"'), 1)
+        self.assertIn(
+            f'content="{app_module.DEFAULT_GOOGLE_SITE_VERIFICATION}"',
+            default_body,
+        )
+
+        og_res = self.client.get("/static/og-image.jpg")
+        try:
+            self.assertEqual(og_res.status_code, 200)
+            self.assertEqual(og_res.mimetype, "image/jpeg")
+        finally:
+            og_res.close()
 
     def test_url_validation(self):
         valid_cases = [
